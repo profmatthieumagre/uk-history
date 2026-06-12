@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Civilisation britannique — Histoire & Empire</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f5f2eb;--bg2:#edeae0;--ink:#1a1814;--ink2:#4a4640;--ink3:#8a8480;--accent:#c8411a;--accent2:#e8631e;--gold:#b8890a;--green:#2a7a4a;--blue:#1a4a8a;--purple:#6a3a8a;--teal:#1a7a6a;--orange:#c87010;--card:#faf8f4;--border:#d8d4ca}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;line-height:1.65}
+  nav{background:var(--ink);padding:0 1.5rem;display:flex;align-items:center;gap:1.5rem;height:52px;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.3)}
+  nav .logo{font-family:'DM Serif Display',serif;font-size:1rem;color:var(--accent2);white-space:nowrap}
+  nav .nav-links{display:flex;gap:0;overflow-x:auto;scrollbar-width:none}
+  nav a.nav-link{color:#c8c4bc;text-decoration:none;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:0 .75rem;height:52px;display:flex;align-items:center;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap}
+  nav a.nav-link:hover{color:#fff;border-bottom-color:var(--accent2)}
+  nav a.nav-link.active{color:var(--accent2);border-bottom-color:var(--accent2)}
+  .hero{background:var(--ink);color:#f5f2eb;padding:3.5rem 2rem 2.5rem;text-align:center;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 40px,rgba(200,65,26,.04) 40px,rgba(200,65,26,.04) 41px)}
+  .hero h1{font-family:'DM Serif Display',serif;font-size:clamp(1.8rem,4.5vw,3rem);margin-bottom:.4rem;position:relative}
+  .hero h1 em{font-style:italic;color:var(--accent2)}
+  .hero .sub{color:#a8a49c;font-size:.9rem;max-width:620px;margin:.5rem auto 0;position:relative}
+  .hero .tag{display:inline-block;background:var(--accent);color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.2rem .65rem;border-radius:2px;margin-bottom:.8rem;position:relative}
+  .container{max-width:980px;margin:0 auto;padding:2rem 1.5rem 4rem}
+  .module-tabs{display:flex;gap:.4rem;margin-bottom:2rem;flex-wrap:wrap}
+  .module-tab{padding:.45rem 1rem;border:2px solid var(--border);background:var(--card);border-radius:4px;font-size:.78rem;font-weight:700;cursor:pointer;color:var(--ink2);transition:all .2s}
+  .module-tab:hover{border-color:var(--accent);color:var(--accent)}
+  .module-tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  .module-panel{display:none}
+  .module-panel.active{display:block;animation:fadeIn .3s ease}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  .section-header{margin-bottom:1.4rem}
+  .section-header .eyebrow{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:.25rem}
+  .section-header h2{font-family:'DM Serif Display',serif;font-size:1.7rem;line-height:1.2}
+  .section-header p{color:var(--ink2);margin-top:.4rem;font-size:.9rem}
+  h3.sub-title{font-family:'DM Serif Display',serif;font-size:1.1rem;margin:1.4rem 0 .7rem;color:var(--blue)}
+
+  /* PERIOD CARDS */
+  .period-list{display:flex;flex-direction:column;gap:.6rem;margin:1rem 0 2rem}
+  .period-item{display:grid;grid-template-columns:160px 1fr;gap:0;border-radius:6px;overflow:hidden;border:1px solid var(--border)}
+  .period-item .pi-date{padding:.8rem 1rem;color:#fff;font-family:'JetBrains Mono',monospace;font-size:.82rem;font-weight:700;display:flex;align-items:center}
+  .period-item .pi-body{padding:.8rem 1rem;background:var(--card);font-size:.86rem;color:var(--ink2);line-height:1.6}
+  .period-item .pi-body strong{color:var(--ink);font-weight:600}
+  .period-item .pi-body .pi-vocab{font-size:.78rem;font-style:italic;color:var(--ink3);margin-top:.3rem}
+  @media(max-width:560px){.period-item{grid-template-columns:1fr}.period-item .pi-date{font-size:.75rem}}
+
+  /* VOCAB TABLE */
+  .vocab-table{width:100%;border-collapse:collapse;margin:1rem 0 1.8rem;font-size:.83rem}
+  .vocab-table th{padding:.6rem .9rem;text-align:left;font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;font-weight:700;background:var(--blue);color:#fff}
+  .vocab-table td{padding:.72rem .9rem;border-bottom:1px solid var(--border);vertical-align:top}
+  .vocab-table tr:last-child td{border-bottom:none}
+  .vocab-table td:nth-child(1){font-family:'JetBrains Mono',monospace;font-size:.8rem;font-weight:700;color:var(--blue);background:#eef4ff;width:28%}
+  .vocab-table td:nth-child(2){font-size:.82rem;color:var(--green);background:#f0fff8;font-weight:600;width:28%}
+  .vocab-table td:nth-child(3){background:var(--bg2);font-style:italic;color:var(--ink3);font-size:.82rem;width:44%;line-height:1.5}
+  .vocab-table tr:nth-child(even) td:nth-child(3){background:var(--card)}
+
+  /* EMPIRE MAP SUBSTITUTE — STAT CARDS */
+  .stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.8rem;margin:1rem 0 1.6rem}
+  .stat-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:1rem 1.1rem;text-align:center}
+  .stat-card .sc-num{font-family:'DM Serif Display',serif;font-size:2rem;color:var(--blue);line-height:1.1}
+  .stat-card .sc-label{font-size:.78rem;color:var(--ink3);margin-top:.2rem;line-height:1.4}
+
+  /* COMMONWEALTH TABLE */
+  .cw-table{width:100%;border-collapse:collapse;margin:1rem 0 1.8rem;font-size:.83rem}
+  .cw-table th{padding:.6rem .9rem;text-align:left;font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;font-weight:700;background:var(--teal);color:#fff}
+  .cw-table td{padding:.72rem .9rem;border-bottom:1px solid var(--border);vertical-align:top}
+  .cw-table tr:last-child td{border-bottom:none}
+  .cw-table td:nth-child(1){font-weight:700;color:var(--teal);background:#f0fffc;width:22%;font-size:.82rem}
+  .cw-table td:nth-child(2){background:var(--bg2);font-size:.82rem;color:var(--ink2);width:78%;line-height:1.55}
+  .cw-table tr:nth-child(even) td:nth-child(2){background:var(--card)}
+
+  .tip-box{background:#fffbf0;border:1px solid #e8d080;border-left:4px solid var(--gold);border-radius:6px;padding:.9rem 1.2rem;margin:.9rem 0 1.4rem;font-size:.87rem;color:#5a4a10;display:flex;gap:.6rem;align-items:flex-start}
+  .warn-box{background:#fff5f0;border:1px solid #f0b090;border-left:4px solid var(--accent);border-radius:6px;padding:.9rem 1.2rem;margin:.9rem 0 1.4rem;font-size:.87rem;color:#5a2010;display:flex;gap:.6rem}
+  .tip-icon{font-size:1rem;flex-shrink:0;margin-top:.1rem}
+  .divider{border:none;border-top:2px solid var(--border);margin:2rem 0}
+
+  .exercise-block{background:var(--card);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:1.8rem}
+  .exercise-header{background:var(--bg2);border-bottom:1px solid var(--border);padding:.8rem 1.3rem;display:flex;align-items:center;gap:.7rem}
+  .exercise-header .step-badge{background:var(--blue);color:#fff;font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.2rem .6rem;border-radius:3px}
+  .exercise-header h4{font-size:.88rem;font-weight:700}
+  .exercise-body{padding:1.3rem}
+  .quiz-item{margin-bottom:1.3rem;padding-bottom:1.3rem;border-bottom:1px solid var(--border)}
+  .quiz-item:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none}
+  .quiz-item .q-num{font-size:.7rem;font-weight:700;letter-spacing:.08em;color:var(--accent);text-transform:uppercase;margin-bottom:.25rem}
+  .quiz-item .q-text{font-size:.9rem;color:var(--ink);margin-bottom:.45rem;line-height:1.5}
+  .mcq-options{display:flex;flex-direction:column;gap:.35rem;margin-bottom:.45rem}
+  .mcq-opt{display:flex;align-items:flex-start;gap:.55rem;padding:.45rem .85rem;border:2px solid var(--border);border-radius:4px;cursor:pointer;transition:all .2s;font-size:.86rem;color:var(--ink2);background:var(--bg);line-height:1.4}
+  .mcq-opt:hover{border-color:var(--accent);color:var(--ink);background:#fff}
+  .mcq-opt.selected{border-color:var(--accent);background:#fff5f2;color:var(--accent)}
+  .mcq-opt.correct{border-color:var(--green);background:#f0fff4;color:var(--green)}
+  .mcq-opt.incorrect{border-color:#c0392b;background:#fff5f5;color:#c0392b}
+  .feedback{margin-top:.4rem;font-size:.8rem;padding:.35rem .75rem;border-radius:4px;display:none}
+  .feedback.show{display:block}
+  .feedback.ok{background:#f0fff4;color:#2a7a4a;border-left:3px solid var(--green)}
+  .feedback.ko{background:#fff5f5;color:#c0392b;border-left:3px solid #c0392b}
+  .feedback .al{font-weight:700}
+  .btn{display:inline-flex;align-items:center;gap:.35rem;padding:.5rem 1.2rem;border-radius:4px;font-size:.82rem;font-weight:700;cursor:pointer;border:none;transition:all .2s}
+  .btn-primary{background:var(--accent);color:#fff}.btn-primary:hover{background:var(--accent2)}
+  .btn-ghost{background:transparent;border:2px solid var(--border);color:var(--ink2)}.btn-ghost:hover{border-color:var(--ink2);color:var(--ink)}
+  .btn-group{display:flex;gap:.5rem;margin-top:.9rem;flex-wrap:wrap}
+  .score-block{text-align:center;padding:1.3rem;border-top:1px solid var(--border);display:none}
+  .score-block.show{display:block}
+  .score-number{font-family:'DM Serif Display',serif;font-size:2.8rem;color:var(--accent);line-height:1}
+  .score-label{font-size:.82rem;color:var(--ink3);margin-top:.25rem}
+  .score-msg{font-size:.9rem;font-weight:700;margin-top:.4rem}
+  .module-nav{display:flex;justify-content:space-between;margin-top:2rem;gap:1rem}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">CPGE — Civilisation britannique</div>
+  <div class="nav-links">
+    <a href="#" class="nav-link active" onclick="showMod('chrono',this)">① Chronologie</a>
+    <a href="#" class="nav-link" onclick="showMod('empire',this)">② Empire & décolonisation</a>
+    <a href="#" class="nav-link" onclick="showMod('commonwealth',this)">③ Commonwealth</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="tag">Civilisation britannique — Partie 2</div>
+  <h1>Histoire <em>&</em> Empire</h1>
+  <p class="sub">Chronologie des grandes périodes · L'Empire britannique et la décolonisation · Le Commonwealth aujourd'hui</p>
+</div>
+
+<div class="container">
+<div class="module-tabs">
+  <button class="module-tab active" onclick="showMod('chrono',this)">① Chronologie</button>
+  <button class="module-tab" onclick="showMod('empire',this)">② Empire & décolonisation</button>
+  <button class="module-tab" onclick="showMod('commonwealth',this)">③ Commonwealth</button>
+</div>
+
+<!-- ═══ MODULE 1 — CHRONOLOGIE ════════════════════════════ -->
+<div id="mod-chrono" class="module-panel active">
+  <div class="section-header">
+    <div class="eyebrow">Module 1 — Repères historiques</div>
+    <h2>Chronologie des grandes périodes</h2>
+    <p>Des Tudors au Brexit — les repères essentiels de l'histoire politique britannique pour comprendre le présent.</p>
+  </div>
+
+  <div class="period-list">
+
+    <div class="period-item">
+      <div class="pi-date" style="background:#6a3a8a">1485–1603<br>Les Tudors</div>
+      <div class="pi-body">
+        <strong>Henry VIII</strong> rompt avec Rome (1534) et crée l'Église anglicane — <em>Church of England</em>. <strong>Elizabeth I</strong> consolide la puissance maritime. Défaite de l'<em>Armada</em> espagnole (1588). Début de l'expansion commerciale.
+        <div class="pi-vocab">the Reformation · Church of England · the Armada · Renaissance · absolute monarchy</div>
+      </div>
+    </div>
+
+    <div class="period-item">
+      <div class="pi-date" style="background:#1a4a8a">1603–1714<br>Stuarts & Révolutions</div>
+      <div class="pi-body">
+        <strong>Guerre civile</strong> (1642-1651) — Parlement contre Charles I. Exécution de Charles I (1649). République de Cromwell (<em>Commonwealth</em>). <strong>Glorieuse Révolution</strong> (1688) — Guillaume d'Orange. <strong>Bill of Rights</strong> (1689) — fondement de la monarchie constitutionnelle.
+        <div class="pi-vocab">Civil War · Cromwell · the Commonwealth · the Restoration · Glorious Revolution · Bill of Rights · constitutional monarchy</div>
+      </div>
+    </div>
+
+    <div class="period-item">
+      <div class="pi-date" style="background:#2a7a4a">1714–1837<br>Hanovériens & Empire</div>
+      <div class="pi-body">
+        <strong>Union avec l'Écosse</strong> (Act of Union, 1707) puis l'Irlande (1800) — création du Royaume-Uni. <strong>Révolution industrielle</strong> — Grande-Bretagne première puissance mondiale. Guerres napoléoniennes, victoire de Waterloo (1815). Expansion coloniale massive.
+        <div class="pi-vocab">Act of Union · Industrial Revolution · British Empire · Waterloo · abolitionism · slave trade</div>
+      </div>
+    </div>
+
+    <div class="period-item">
+      <div class="pi-date" style="background:#b8890a">1837–1901<br>Ère victorienne</div>
+      <div class="pi-body">
+        Règne de <strong>Victoria</strong> — apogée de l'Empire britannique (1/4 du globe). <strong>Réforme électorale</strong> progressive (Reform Acts). Abolition de l'esclavage (1833). Expansion en Inde, Afrique, Asie. Pax Britannica.
+        <div class="pi-vocab">Victorian era · Pax Britannica · Reform Act · free trade · imperialism · Great Exhibition · Raj</div>
+      </div>
+    </div>
+
+    <div class="period-item">
+      <div class="pi-date" style="background:#c87010">1901–1945<br>Guerres mondiales</div>
+      <div class="pi-body">
+        <strong>Première Guerre mondiale</strong> (1914-1918) — 700 000 morts britanniques. <strong>Crise des années 1930</strong> — Great Depression. <strong>Deuxième Guerre mondiale</strong> — Churchill, Bataille d'Angleterre (1940). Victoire alliée (1945) mais déclin impérial amorcé.
+        <div class="pi-vocab">WWI · WWII · Battle of Britain · Blitz · Churchill · appeasement · the Home Front · welfare state origins</div>
+      </div>
+    </div>
+
+    <div class="period-item">
+      <div class="pi-date" style="background:#c8411a">1945–1979<br>État-providence & décolonisation</div>
+      <div class="pi-body">
+        Gouvernement <strong>Attlee</strong> (1945) : création du <em>National Health Service</em> (NHS, 1948), État-providence. <strong>Décolonisation</strong> massive (Inde 1947, Afrique 1950-1960s). Adhésion à la CEE (1973). Crise économique et conflits sociaux.
+        <div class="pi-vocab">NHS · welfare state · Attlee · decolonisation · Commonwealth · Suez Crisis · EEC membership</div>
+      </div>
+    </div>
+
+    <div class="period-item">
+      <div class="pi-date" style="background:#1a7a6a">1979–1997<br>Thatchérisme</div>
+      <div class="pi-body">
+        <strong>Margaret Thatcher</strong> (1979-1990) : privatisations, dérégulation, démantèlement des syndicats (grève des mineurs 1984), guerre des Malouines (1982). Révolution libérale qui a durablement transformé l'économie et la société britanniques.
+        <div class="pi-vocab">Thatcherism · privatisation · deregulation · miners' strike · Falklands War · monetarism · poll tax · trade union reform</div>
+      </div>
+    </div>
+
+    <div class="period-item">
+      <div class="pi-date" style="background:#4a4a8a">1997–2010<br>New Labour & Blair</div>
+      <div class="pi-body">
+        <strong>Tony Blair</strong> — New Labour, réformes constitutionnelles (devolution, Human Rights Act 1998). Guerre en Irak (2003). Boom économique puis crise financière de 2008 sous Gordon Brown.
+        <div class="pi-vocab">New Labour · devolution · Human Rights Act · Iraq War · financial crisis · PFI · third way</div>
+      </div>
+    </div>
+
+    <div class="period-item">
+      <div class="pi-date" style="background:#3a3a3a">2010–présent<br>Austérité, Brexit & instabilité</div>
+      <div class="pi-body">
+        Coalition Cameron-Clegg (2010), austérité. Référendum écossais (2014). <strong>Brexit</strong> (2016-2021). Succession rapide de PMs : May, Johnson, Truss, Sunak. Élections 2024 : retour du Labour sous <strong>Keir Starmer</strong> avec une large majorité.
+        <div class="pi-vocab">austerity · Brexit · coalition · snap election · cost of living crisis · Labour landslide 2024</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="tip-box">
+    <span class="tip-icon">💡</span>
+    <div><strong>Les dates-clés à retenir absolument :</strong><br>
+    <strong>1215</strong> Magna Carta · <strong>1534</strong> Rupture avec Rome (Henry VIII) · <strong>1688</strong> Glorieuse Révolution · <strong>1689</strong> Bill of Rights · <strong>1707</strong> Act of Union (Écosse) · <strong>1776</strong> Indépendance américaine · <strong>1833</strong> Abolition de l'esclavage · <strong>1948</strong> NHS · <strong>1973</strong> CEE · <strong>1997-1999</strong> Devolution · <strong>2016</strong> Brexit referendum · <strong>2021</strong> Brexit effectif</div>
+  </div>
+
+  <hr class="divider">
+  <div class="exercise-block">
+    <div class="exercise-header"><span class="step-badge">QCM</span><h4>Chronologie — repères essentiels</h4></div>
+    <div class="exercise-body">
+      <div id="ex-chrono"></div>
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="checkEx('chrono')">Vérifier</button>
+        <button class="btn btn-ghost" onclick="resetEx('chrono')">Recommencer</button>
+      </div>
+      <div class="score-block" id="score-chrono"></div>
+    </div>
+  </div>
+  <div class="module-nav"><span></span><button class="btn btn-primary" onclick="showMod('empire',document.querySelectorAll('.module-tab')[1])">Suivant : Empire →</button></div>
+</div>
+
+<!-- ═══ MODULE 2 — EMPIRE & DÉCOLONISATION ════════════════ -->
+<div id="mod-empire" class="module-panel">
+  <div class="section-header">
+    <div class="eyebrow">Module 2 — L'Empire britannique</div>
+    <h2>L'Empire britannique et la décolonisation</h2>
+    <p>À son apogée à la fin du XIXe siècle, l'Empire britannique était le plus grand de l'histoire — couvrant environ un quart de la superficie terrestre et regroupant un quart de la population mondiale.</p>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat-card"><div class="sc-num">¼</div><div class="sc-label">de la superficie terrestre sous domination britannique à son apogée (v. 1920)</div></div>
+    <div class="stat-card"><div class="sc-num">458M</div><div class="sc-label">personnes sous autorité britannique en 1938</div></div>
+    <div class="stat-card"><div class="sc-num">1947</div><div class="sc-label">Indépendance de l'Inde — début de la grande décolonisation</div></div>
+    <div class="stat-card"><div class="sc-num">56</div><div class="sc-label">membres actuels du Commonwealth of Nations</div></div>
+  </div>
+
+  <h3 class="sub-title">L'Empire — grandes étapes</h3>
+  <div class="period-list">
+    <div class="period-item">
+      <div class="pi-date" style="background:#2a7a4a">XVIe–XVIIe s.<br>Premiers comptoirs</div>
+      <div class="pi-body">
+        Établissement de comptoirs commerciaux en Amérique du Nord, aux Antilles, en Inde. Création de la <strong>East India Company</strong> (1600). Traite négrière transatlantique — rôle central de Bristol et Liverpool.
+        <div class="pi-vocab">East India Company · colonisation · slave trade · trading post · plantation · indentured labour</div>
+      </div>
+    </div>
+    <div class="period-item">
+      <div class="pi-date" style="background:#1a4a8a">XVIIIe s.<br>Expansion & rivalités</div>
+      <div class="pi-body">
+        Guerres coloniales contre la France. Perte des colonies américaines (1776). Expansion en Inde, Australie (1788), Canada. <strong>Abolition de la traite</strong> (1807) puis de l'esclavage (1833).
+        <div class="pi-vocab">American independence · transportation · abolition · Wilberforce · East India Company · settler colonialism</div>
+      </div>
+    </div>
+    <div class="period-item">
+      <div class="pi-date" style="background:#b8890a">XIXe s.<br>Apogée victorien</div>
+      <div class="pi-body">
+        Expansion en Afrique (<em>scramble for Africa</em> après 1880), contrôle du canal de Suez (1875). Le <em>Raj</em> indien est le joyau de l'Empire. Victoria proclamée Impératrice des Indes (1876). Mission civilisatrice — <em>"white man's burden"</em> (Kipling).
+        <div class="pi-vocab">scramble for Africa · the Raj · Suez Canal · imperialism · "white man's burden" · Kipling · Boer War · indirect rule</div>
+      </div>
+    </div>
+    <div class="period-item">
+      <div class="pi-date" style="background:#c8411a">1947–1970s<br>Décolonisation</div>
+      <div class="pi-body">
+        <strong>Inde et Pakistan</strong> indépendants (1947) — partition et violences massives. <strong>Crise de Suez</strong> (1956) — humiliation qui marque la fin du statut de grande puissance autonome. Indépendances africaines massives dans les années 1960. Départ de Rhodésie, Kenya, Nigeria, etc.
+        <div class="pi-vocab">independence · partition · Partition of India · Suez Crisis · wind of change · nationalism · Macmillan · decolonisation</div>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="sub-title">L'héritage de l'Empire — débats contemporains</h3>
+  <table class="vocab-table">
+    <tr><th>Débat / Concept</th><th>Terme anglais</th><th>Contexte actuel</th></tr>
+    <tr><td>Réparations coloniales</td><td>colonial reparations</td><td><em>Several Caribbean nations have formally requested reparations from the UK for the slave trade.</em></td></tr>
+    <tr><td>Mouvement BLM / statues</td><td>statue debate · BLM</td><td><em>The toppling of Edward Colston's statue in Bristol (2020) reignited debate about Britain's colonial past.</em></td></tr>
+    <tr><td>Postcolonialisme</td><td>postcolonialism</td><td><em>Postcolonial scholars argue that Britain has never fully reckoned with its imperial history.</em></td></tr>
+    <tr><td>Windrush</td><td>Windrush Generation · Windrush Scandal</td><td><em>The Windrush Scandal (2018) revealed that the Home Office had wrongly deported British citizens of Caribbean origin.</em></td></tr>
+    <tr><td>Décoloniser les programmes</td><td>decolonise the curriculum</td><td><em>Universities face pressure to decolonise their curricula and include non-Western perspectives.</em></td></tr>
+    <tr><td>Responsabilité historique</td><td>historical reckoning</td><td><em>Britain's relationship with its imperial past remains a contested and politically charged issue.</em></td></tr>
+  </table>
+
+  <div class="warn-box">
+    <span class="tip-icon">⚠️</span>
+    <div><strong>Points de vocabulaire à ne pas confondre :</strong><br>
+    <em>colony</em> (colonie directement administrée) ≠ <em>dominion</em> (territoire autonome comme l'Australie, le Canada)<br>
+    <em>decolonisation</em> (processus historique d'indépendance) ≠ <em>decolonise the curriculum</em> (débat académique actuel)<br>
+    <em>the Windrush Generation</em> (immigrants caribéens invités après 1948) ≠ <em>the Windrush Scandal</em> (2018, expulsions illégales)</div>
+  </div>
+
+  <hr class="divider">
+  <div class="exercise-block">
+    <div class="exercise-header"><span class="step-badge">QCM</span><h4>Empire & décolonisation — faits, vocabulaire, débats</h4></div>
+    <div class="exercise-body">
+      <div id="ex-empire"></div>
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="checkEx('empire')">Vérifier</button>
+        <button class="btn btn-ghost" onclick="resetEx('empire')">Recommencer</button>
+      </div>
+      <div class="score-block" id="score-empire"></div>
+    </div>
+  </div>
+  <div class="module-nav">
+    <button class="btn btn-ghost" onclick="showMod('chrono',document.querySelectorAll('.module-tab')[0])">← Chronologie</button>
+    <button class="btn btn-primary" onclick="showMod('commonwealth',document.querySelectorAll('.module-tab')[2])">Suivant : Commonwealth →</button>
+  </div>
+</div>
+
+<!-- ═══ MODULE 3 — COMMONWEALTH ══════════════════════════ -->
+<div id="mod-commonwealth" class="module-panel">
+  <div class="section-header">
+    <div class="eyebrow">Module 3 — Le Commonwealth aujourd'hui</div>
+    <h2>Le Commonwealth of Nations</h2>
+    <p>Le Commonwealth est une association volontaire de 56 États indépendants, pour la plupart anciens territoires de l'Empire britannique. Ce n'est ni une alliance militaire ni une union économique — c'est un espace de coopération politique, culturelle et de développement.</p>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat-card"><div class="sc-num">56</div><div class="sc-label">États membres</div></div>
+    <div class="stat-card"><div class="sc-num">2,5Md</div><div class="sc-label">habitants — 1/3 de la population mondiale</div></div>
+    <div class="stat-card"><div class="sc-num">1949</div><div class="sc-label">Déclaration de Londres — naissance du Commonwealth moderne</div></div>
+    <div class="stat-card"><div class="sc-num">15</div><div class="sc-label">États qui reconnaissent le roi britannique comme chef d'État (Realms)</div></div>
+  </div>
+
+  <h3 class="sub-title">Structure et fonctionnement</h3>
+  <table class="cw-table">
+    <tr><th>Élément</th><th>Description</th></tr>
+    <tr><td>Chef symbolique</td><td>Le roi Charles III est le chef du Commonwealth — rôle purement symbolique, non héréditaire. En 2018, les membres ont choisi Charles comme successeur de sa mère.</td></tr>
+    <tr><td>Le Secrétariat</td><td>Basé à Londres (Marlborough House). Dirige les programmes de coopération dans les domaines du développement, de la démocratie, des droits humains et du commerce.</td></tr>
+    <tr><td>Les Jeux du Commonwealth</td><td>Commonwealth Games — organisation tous les 4 ans. L'une des rares manifestations sportives mondiales qui concurrencent les JO en termes de participation.</td></tr>
+    <tr><td>CHOGM</td><td>Commonwealth Heads of Government Meeting — sommet biennal des chefs d'État et de gouvernement membres.</td></tr>
+    <tr><td>Commonwealth Realms</td><td>15 États qui reconnaissent toujours Charles III comme chef d'État : Australie, Canada, Nouvelle-Zélande, Jamaïque, Barbade (jusqu'en 2021)…</td></tr>
+    <tr><td>Membres non-britanniques</td><td>Le Mozambique (1995) et le Rwanda (2009) ont rejoint sans jamais avoir été colonies britanniques — signe d'une certaine attractivité institutionnelle.</td></tr>
+  </table>
+
+  <h3 class="sub-title">Le Commonwealth en question — débats actuels</h3>
+  <table class="vocab-table">
+    <tr><th>Débat</th><th>Terme clé</th><th>Ce qu'il faut savoir</th></tr>
+    <tr><td>Pertinence politique</td><td>relevance · soft power</td><td><em>Critics argue the Commonwealth is a relic of empire with little real political or economic weight.</em></td></tr>
+    <tr><td>Mouvement républicain</td><td>republican movement</td><td><em>Several Caribbean nations — including Jamaica and Barbados — are considering removing the King as head of state.</em></td></tr>
+    <tr><td>Barbade (2021)</td><td>republic · Rihanna</td><td><em>Barbados became a republic in November 2021, removing Queen Elizabeth II as head of state while remaining in the Commonwealth.</em></td></tr>
+    <tr><td>Droits humains</td><td>human rights · LGBTQ+ rights</td><td><em>Many Commonwealth members criminalise homosexuality — a legacy of British colonial-era laws — creating tensions over the organisation's human rights commitments.</em></td></tr>
+    <tr><td>Commerce post-Brexit</td><td>CPTPP · trade deals</td><td><em>After Brexit, the UK sought new trade agreements with Commonwealth partners, joining the CPTPP (Pacific trade bloc) in 2023.</em></td></tr>
+    <tr><td>Soft power</td><td>British Council · English language</td><td><em>The English language and shared legal traditions remain powerful binding forces within the Commonwealth.</em></td></tr>
+  </table>
+
+  <div class="tip-box">
+    <span class="tip-icon">💡</span>
+    <div><strong>À retenir pour l'essai — le Commonwealth en 3 points :</strong><br>
+    ① Ce n'est <strong>pas</strong> une continuation de l'Empire — l'adhésion est volontaire et le Royaume-Uni n'a pas de droit de vote supérieur aux autres membres.<br>
+    ② Sa principale force est le <strong>soft power</strong> : langue anglaise, traditions juridiques communes, réseaux universitaires et culturels.<br>
+    ③ Sa principale faiblesse : <strong>pas de poids économique ou militaire intégré</strong>. Il ne remplacera pas l'UE pour le commerce britannique post-Brexit.</div>
+  </div>
+
+  <hr class="divider">
+  <div class="exercise-block">
+    <div class="exercise-header"><span class="step-badge">QCM</span><h4>Commonwealth — structure, enjeux, débats</h4></div>
+    <div class="exercise-body">
+      <div id="ex-commonwealth"></div>
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="checkEx('commonwealth')">Vérifier</button>
+        <button class="btn btn-ghost" onclick="resetEx('commonwealth')">Recommencer</button>
+      </div>
+      <div class="score-block" id="score-commonwealth"></div>
+    </div>
+  </div>
+  <div class="module-nav">
+    <button class="btn btn-ghost" onclick="showMod('empire',document.querySelectorAll('.module-tab')[1])">← Empire</button>
+    <span></span>
+  </div>
+</div>
+</div>
+
+<script>
+const DATA = {
+  chrono:[
+    {q:"Quelle réforme religieuse Henry VIII a-t-il initiée en 1534 ?",opts:["La création du parti anglican","La rupture avec Rome et la création de l'Église d'Angleterre","La réforme calviniste","La suppression des monastères uniquement"],ans:1},
+    {q:"La Glorieuse Révolution (1688) a abouti à :",opts:["L'abolition de la monarchie","L'exécution de Jacques II","L'établissement d'une monarchie constitutionnelle et au Bill of Rights","La création du Parlement britannique"],ans:2},
+    {q:"Le NHS (National Health Service) a été créé en :",opts:["1939","1945","1948","1951"],ans:2},
+    {q:"La grève des mineurs de 1984 est associée à quel Premier ministre ?",opts:["James Callaghan","Edward Heath","Margaret Thatcher","John Major"],ans:2},
+    {q:"L'Act of Union qui unit l'Angleterre et l'Écosse date de :",opts:["1688","1707","1801","1832"],ans:1},
+    {q:"La crise de Suez (1956) est significative car :",opts:["Elle marque le début de l'Empire britannique","Elle illustre le maintien de la puissance britannique post-WWII","Elle révèle le déclin de la puissance britannique et sa dépendance aux États-Unis","Elle conduit à la création du Commonwealth"],ans:2},
+    {q:"Quel gouvernement a lancé la devolution (transfert de pouvoirs aux nations) ?",opts:["Thatcher (1979)","Major (1992)","Blair (1997)","Cameron (2010)"],ans:2},
+    {q:"Keir Starmer et le Labour ont remporté les élections générales en :",opts:["2019","2022","2024","2025"],ans:2},
+  ],
+  empire:[
+    {q:"À son apogée, l'Empire britannique couvrait environ :",opts:["1/10 de la superficie terrestre","1/6 de la superficie terrestre","1/4 de la superficie terrestre","1/3 de la superficie terrestre"],ans:2},
+    {q:"La traite transatlantique des esclaves a été abolie par le Royaume-Uni en :",opts:["1776","1807","1833","1865"],ans:1},
+    {q:"L'esclavage lui-même (pas seulement la traite) a été aboli dans l'Empire britannique en :",opts:["1807","1820","1833","1848"],ans:2},
+    {q:"L'indépendance de l'Inde et du Pakistan a eu lieu en :",opts:["1945","1947","1950","1956"],ans:1},
+    {q:"La crise de Suez (1956) a impliqué :",opts:["L'invasion britannique du Kenya","La tentative franco-britannique de reprendre le contrôle du canal de Suez, stoppée par les États-Unis","La guerre des Malouines","La décolonisation de l'Inde"],ans:1},
+    {q:"Le 'Windrush Scandal' (2018) concernait :",opts:["Des réfugiés syriens expulsés illégalement","Des ressortissants caribéens ayant le droit de rester au RU mais menacés d'expulsion par le Home Office","Une fraude au sein du NHS","Le refus du visa pour les citoyens du Commonwealth"],ans:1},
+    {q:"Le 'scramble for Africa' désigne :",opts:["La fuite des Africains vers l'Europe au XIXe siècle","La course entre puissances européennes pour coloniser l'Afrique (années 1880-1900)","La résistance africaine à la colonisation","Le mouvement de décolonisation des années 1960"],ans:1},
+    {q:"Quel événement à Bristol en 2020 a relancé le débat sur l'héritage colonial britannique ?",opts:["La fermeture du musée colonial","Le renversement de la statue d'Edward Colston par des manifestants BLM","L'élection d'un maire d'origine caribéenne","La création d'un musée de l'esclavage"],ans:1},
+  ],
+  commonwealth:[
+    {q:"Combien d'États sont membres du Commonwealth ?",opts:["42","49","56","67"],ans:2},
+    {q:"Le Commonwealth a été fondé dans sa forme moderne par :",opts:["La Déclaration de Balfour (1926)","La Déclaration de Londres (1949)","Le Traité de Rome (1957)","Le Statut de Westminster (1931)"],ans:1},
+    {q:"Combien d'États reconnaissent toujours Charles III comme chef d'État (Commonwealth Realms) ?",opts:["7","11","15","24"],ans:2},
+    {q:"Quel pays est devenu une république en 2021 tout en restant dans le Commonwealth ?",opts:["La Jamaïque","L'Australie","La Barbade","Trinidad et Tobago"],ans:2},
+    {q:"Quel est le principal atout du Commonwealth selon ses défenseurs ?",opts:["Son poids militaire collectif","Son marché commun intégré","Son soft power — langue anglaise, réseaux culturels, traditions juridiques communes","Sa monnaie commune"],ans:2},
+    {q:"Le Rwanda a rejoint le Commonwealth en 2009, ce qui est notable car :",opts:["C'est le premier pays africain membre","Il n'a jamais été une colonie britannique","Il a quitté le Commonwealth après le génocide","Il partage une frontière avec le Kenya britannique"],ans:1},
+    {q:"Quelle critique récurrente est adressée au Commonwealth ?",opts:["Il impose des lois britanniques à ses membres","Il maintient des discriminations envers les anciennes colonies","De nombreux membres criminalisent encore l'homosexualité, héritage des lois coloniales britanniques","Il empêche ses membres de rejoindre l'ONU"],ans:2},
+    {q:"Le CPTPP rejoint par le RU en 2023 est :",opts:["Un accord commercial avec les pays du Commonwealth","Un accord de libre-échange transpacifique","Un accord de défense avec l'Australie et la Nouvelle-Zélande","Un traité sur les droits humains du Commonwealth"],ans:1},
+  ]
+};
+
+function showMod(mod,triggerEl){
+  document.querySelectorAll('.module-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.module-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+  document.getElementById('mod-'+mod).classList.add('active');
+  if(triggerEl) triggerEl.classList.add('active');
+  return false;
+}
+function renderEx(mod){
+  const c=document.getElementById('ex-'+mod);
+  if(c.dataset.rendered) return; c.dataset.rendered='1';
+  c.innerHTML=DATA[mod].map((item,i)=>`
+    <div class="quiz-item"><div class="q-num">Question ${i+1}</div><div class="q-text">${item.q}</div>
+    <div class="mcq-options">${item.opts.map((o,j)=>`<label class="mcq-opt" data-q="${mod}-${i}" data-opt="${j}" onclick="selectMcq(this)"><span>${o}</span></label>`).join('')}</div>
+    <div class="feedback" id="fb-${mod}-${i}"></div></div>`).join('');
+}
+function selectMcq(el){document.querySelectorAll(`[data-q="${el.dataset.q}"]`).forEach(o=>o.classList.remove('selected'));el.classList.add('selected')}
+function checkEx(mod){
+  const items=DATA[mod]; let correct=0;
+  items.forEach((item,i)=>{
+    const opts=document.querySelectorAll(`[data-q="${mod}-${i}"]`);
+    const fb=document.getElementById(`fb-${mod}-${i}`);
+    let chosen=null; opts.forEach(o=>{if(o.classList.contains('selected')) chosen=parseInt(o.dataset.opt)});
+    opts.forEach(o=>o.classList.remove('correct','incorrect'));
+    if(chosen===null){fb.className='feedback show ko';fb.innerHTML='Sélectionne une réponse.';return}
+    if(chosen===item.ans){opts[chosen].classList.add('correct');fb.className='feedback show ok';fb.innerHTML='✓ Correct !';correct++}
+    else{opts[chosen].classList.add('incorrect');opts[item.ans].classList.add('correct');fb.className='feedback show ko';fb.innerHTML=`✗ Réponse : <span class="al">${item.opts[item.ans]}</span>`}
+  });
+  const s=document.getElementById('score-'+mod);
+  const pct=Math.round(correct/items.length*100);
+  const msg=pct>=80?'🎉 Excellent !':pct>=60?'👍 Pas mal !':'💪 Relis le cours.';
+  s.className='score-block show';s.innerHTML=`<div class="score-number">${correct}/${items.length}</div><div class="score-label">${pct}%</div><div class="score-msg">${msg}</div>`;
+}
+function resetEx(mod){const c=document.getElementById('ex-'+mod);c.dataset.rendered='';renderEx(mod);document.getElementById('score-'+mod).className='score-block'}
+window.onload=function(){['chrono','empire','commonwealth'].forEach(m=>renderEx(m))};
+</script>
+</body>
+</html>
